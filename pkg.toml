@@ -1,0 +1,8 @@
+[pkg]
+tool = "uv"
+
+[hooks.build]
+post = ["uv pip install -e ."]
+
+[plugins]
+enabled = []
