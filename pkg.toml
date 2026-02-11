@@ -2,7 +2,8 @@
 tool = "uv"
 
 [hooks.build]
-post = ["uv pip install -e ."]
+pre = [ "uv pip uninstall langextract_claude" ]
+post = ["uv pip install ."]
 
 [plugins]
 enabled = []
