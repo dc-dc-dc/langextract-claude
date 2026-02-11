@@ -30,7 +30,7 @@ fi
 
 # ── Build and install the package ─────────────────────────────────
 echo "==> Building langextract-claude..."
-(cd "$SCRIPT_DIR" && pkg build)
+(cd "$SCRIPT_DIR" && pkg install && pkg build)
 
 # ── Create sample text file ──────────────────────────────────────
 cat > "$WORK_DIR/sample.txt" <<'SAMPLE'

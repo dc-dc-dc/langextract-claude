@@ -1,6 +1,9 @@
 [pkg]
 tool = "uv"
 
+[hooks.install]
+pre = [ "uv venv" ]
+
 [hooks.build]
 pre = [ "uv pip uninstall langextract_claude" ]
 post = ["uv pip install ."]
