@@ -1,0 +1,21 @@
+name: Integration Test
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Install pkg
+        run: uv tool install https://github.com/dc-dc-dc/pkg/releases/download/v0.1/pkg-0.1.0-py3-none-any.whl
+
+      - name: Run integration test
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: bash tests/integration_test.sh
